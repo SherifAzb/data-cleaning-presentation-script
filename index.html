@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكريبت المناقشة – Data & Cleaning</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4ef; --card:#ffffff; --ink:#0f2a22; --muted:#5d6b66;
+  --green:#1f6b52; --orange:#c8421a; --line:#e3e0d6; --soft:#eef4f0; --warn:#fff4e5; --warnline:#f0c48a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1a16; --card:#14251f; --ink:#eaf2ee; --muted:#9fb3ab; --green:#5fd0a5; --orange:#ff8a5c; --line:#26403730; --soft:#183128; --warn:#2b2214; --warnline:#6b5326; --line:#27423a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:2;font-size:19px}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 80px}
+header.top{padding:30px 0 10px}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);padding:2px 14px;border-radius:99px;font-size:14px;font-weight:600}
+h1{font-size:34px;line-height:1.5;margin:12px 0 6px;font-weight:800}
+h1 span{color:var(--orange)}
+.sub{color:var(--muted);margin:0}
+.timeline{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.timeline a{flex:1;min-width:200px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.6}
+.timeline b{display:block;color:var(--green)}
+.timeline small{color:var(--muted)}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;border-bottom:3px solid var(--orange);padding-bottom:8px}
+.sec-head .n{background:var(--orange);color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none}
+.sec-head h2{margin:0;font-size:26px;line-height:1.5}
+.sec-head .time{margin-inline-start:auto;color:var(--muted);font-size:15px;white-space:nowrap}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.cue{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--green);background:var(--soft);padding:2px 12px;border-radius:99px;width:fit-content;margin-bottom:6px}
+.slide h3{margin:4px 0 8px;font-size:21px;line-height:1.6}
+.slide p{margin:8px 0}
+.say{border-inline-start:4px solid var(--green);padding-inline-start:14px}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--green)}
+b.n1{color:var(--orange)}
+.act{font-size:15px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:2px 12px;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:right;line-height:1.8}
+th{background:var(--soft)}
+td.num{direction:ltr;text-align:center;font-weight:700}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:12px 0}
+.step .b{background:var(--green);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:6px}
+.step p{margin:0}
+.step .t{font-weight:800}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:14px;padding:12px 18px;margin:18px 0;line-height:1.9}
+.warn b{color:var(--orange)}
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px;margin:10px 0}
+.qa summary{cursor:pointer;font-weight:700}
+.qa details p{margin:6px 0 4px}
+footer{margin-top:50px;color:var(--muted);font-size:14px;text-align:center}
+@media print{ .timeline{display:none} body{font-size:15px;background:#fff} .slide{box-shadow:none;break-inside:avoid} }
+@media (max-width:600px){ body{font-size:17px} h1{font-size:26px} .sec-head h2{font-size:21px} .sec-head .time{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="tag">سكريبت المناقشة · Speaker Notes</span>
+  <h1>الـ <span>Data</span> والـ Cleaning</h1>
+  <p class="sub">اللي هتقوليه مع السلايدات 7 و 8 و 9 · مدة الكلام المتوقعة حوالي 4–5 دقايق</p>
+
+  <div class="timeline">
+    <a href="#s1"><b>1 · مقدمة وسلايد 7</b><small>إيه المشروع ورقم كبير</small></a>
+    <a href="#s2"><b>2 · سلايد 8</b><small>الـ Data دي إيه وليه اخترناها</small></a>
+    <a href="#s3"><b>3 · سلايد 9</b><small>الـ Cleaning باختصار</small></a>
+    <a href="#s4"><b>4 · أسئلة متوقعة</b><small>جاوبي بثقة</small></a>
+  </div>
+</header>
+
+<div class="warn">
+  <b>ملاحظة قبل ما تحكي:</b> في سلايد 7 مكتوب إن «الفاتورة الواحدة فيها 13 صنف في المتوسط». الأرقام الفعلية بتقول إن الفاتورة فيها <b>حوالي 6 أسطر (منتجات)</b> في المتوسط (814,929 سطر ÷ 136,452 فاتورة). الرقم 13 هو عدد الـ <span class="en">Categories</span> (الأقسام). صلّحيها في السلايد، وأنا كاتب السكريبت بالرقم الصح. وكمان اسم الـ dataset على Kaggle محطوط placeholder، حطي الاسم الحقيقي.
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><div class="n">1</div><h2>مقدمة · سلايد 7</h2><div class="time">≈ 40 ثانية</div></div>
+
+  <div class="slide">
+    <div class="cue">⬤ سلايد 7 · سنتين من فواتير سوبر ماركت</div>
+    <div class="say">
+      <p>السلام عليكم، أنا <b>سما</b>، وهبدأ بالـ <span class="en">Data</span> اللي اشتغلنا عليها في المشروع كله.</p>
+      <p>إحنا شغالين على <b class="n1">سنتين من فواتير سوبر ماركت</b>. يعني كل الأرقام اللي هتشوفوها بعد كده، سواء في الـ <span class="en">Analysis</span> أو الـ <span class="en">Machine Learning</span> أو الـ <span class="en">Deep Learning</span>، مبنية على فواتير الشراء اللي بتحصل يوم بيوم.</p>
+      <p>الـ <span class="en">Data</span> فيها حوالي <b>7 آلاف عميل</b>، و<b>136 ألف فاتورة</b>، و<b>133 منتج</b> موزعين على <b>13 قسم</b> <span class="en">(Category)</span>، و<b>26 فرع</b>، على مدار <b>سنتين</b>.</p>
+      <p>ومتوسط قيمة الفاتورة حوالي <b>550 جنيه</b>، والفاتورة الواحدة فيها تقريبًا <b>6 منتجات</b> في المتوسط.</p>
+    </div>
+    <p class="act">⏭ بعد كده اضغطي Next لسلايد 8</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><div class="n">2</div><h2>الـ Data دي إيه وليه اخترناها · سلايد 8</h2><div class="time">≈ 1.5 دقيقة</div></div>
+
+  <div class="slide">
+    <div class="cue">⬤ سلايد 7 (كمل) · ليه الداتا دي كافية؟</div>
+    <div class="say">
+      <p>وقبل ما أنقل، أجاوب على سؤال مهم: <b>ليه الداتا دي كافية؟</b></p>
+      <p>لأنها <b>سنتين كاملتين</b>، يعني فيها <span class="en">Seasonality</span> كاملة: بتوريك الموسم، زي رمضان والأعياد ورجوع المدارس، وبتوريك العميل بيرجع ولا بيسيب. وده اللي بيخلّي أي رقم بعد كده له معنى حقيقي، مش مجرد صدفة.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="cue">⬤ سلايد 8 · الـ Data دي إيه بالظبط؟</div>
+    <div class="say">
+      <p>تعالوا نعرف الـ <span class="en">Data</span> دي إيه بالظبط.</p>
+      <p>دي <span class="en">Data</span> لسلسلة سوبر ماركت، أكتر من فرع، موزعة على محافظات مصر. جبناها من <b><span class="en">Kaggle</span></b>، واسم الـ <span class="en">Dataset</span> هو <b>[اكتبي الاسم هنا]</b>.</p>
+    </div>
+
+    <table>
+      <tr><th>العنصر</th><th>التفاصيل</th></tr>
+      <tr><td>الفترة</td><td>من <b>1 يناير 2024</b> لـ <b>31 ديسمبر 2025</b></td></tr>
+      <tr><td>الحجم</td><td class="num">136,452 فاتورة · 814,929 سطر بيع</td></tr>
+      <tr><td>الأطراف</td><td>7,000 عميل · 133 منتج · 26 فرع</td></tr>
+      <tr><td>قنوات البيع</td><td>فرع <span class="en">(In-Store)</span> · توصيل <span class="en">(Delivery)</span> · استلام أونلاين <span class="en">(Online Pickup)</span></td></tr>
+    </table>
+
+    <div class="say">
+      <p>كل سطر في الـ <span class="en">Transactions</span> بيحكي: <b>التاريخ، الفرع، القناة، طريقة الدفع، والصنف بالكمية والسعر والخصم</b>.</p>
+      <p>ومعاها <b>3 جداول</b> مساعدة:</p>
+      <p>● <span class="en">Customers</span>: المدينة، السن، النوع، تاريخ الانضمام، وعضوية الـ <span class="en">Loyalty</span>.<br>
+         ● <span class="en">Products</span>: الفئة، سعر التكلفة <span class="en">(Cost Price)</span>، سعر البيع <span class="en">(List Price)</span>، والماركة <span class="en">(Brand)</span>.<br>
+         ● <span class="en">Stores</span>: المدينة، المنطقة، حجم الفرع، وتاريخ الافتتاح.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="cue">⬤ لسه سلايد 8 · ليه اخترناها؟</div>
+    <h3>ليه اخترنا الـ Dataset دي بالذات؟</h3>
+    <div class="say">
+      <div class="step"><div class="b">1</div><p><span class="t">حجمها كبير وواقعي:</span> أكتر من <b>800 ألف سطر</b>، يعني قريبة جدًا من داتا شغل حقيقي، ومناسبة للـ <span class="en">Machine Learning</span> و<span class="en">Deep Learning</span> اللي محتاجين فيها داتا كتير.</p></div>
+      <div class="step"><div class="b">2</div><p><span class="t">متعددة الجداول:</span> فيها <span class="en">Transactions</span> و<span class="en">Customers</span> و<span class="en">Products</span> و<span class="en">Stores</span>، وده بيخلينا نعمل <span class="en">Merge</span> ونطلع تحليلات عن العميل والمنتج والفرع مع بعض.</p></div>
+      <div class="step"><div class="b">3</div><p><span class="t">فيها بُعد زمني:</span> سنتين كاملين، فنقدر نعمل <span class="en">Time Series Analysis</span> ونتوقع المبيعات.</p></div>
+      <div class="step"><div class="b">4</div><p><span class="t">فيها أكتر من زاوية تحليل:</span> <span class="en">Customer Segmentation</span>، ربحية المنتجات <span class="en">(Profit Margin)</span>، أداء الفروع، قنوات البيع، وتأثير الخصومات والـ <span class="en">Loyalty</span>.</p></div>
+      <div class="step"><div class="b">5</div><p><span class="t">الداتا كانت خام وغير نضيفة:</span> وده كان مقصود، لأننا عايزين نورّي إننا بنتعامل مع <span class="en">Real-world Data</span> ونعرف نجهزها صح، مش داتا جاهزة من الأول.</p></div>
+    </div>
+    <p class="act">💡 لو الوقت ضيق: قولي أهم 3 أسباب بس (الحجم، تعدد الجداول، البُعد الزمني).</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><div class="n">3</div><h2>الـ Cleaning · سلايد 9</h2><div class="time">≈ 2 دقيقة</div></div>
+
+  <div class="slide">
+    <div class="cue">⬤ سلايد 9 · الـ Transactions الخام كان فيه شغل كتير</div>
+    <div class="say">
+      <p>دلوقتي نيجي للـ <span class="en">Data Cleaning</span>. هركّز على جدول الـ <span class="en">Transactions</span> لأنه أكبر جدول، وأي غلطة فيه كانت هتنتقل لكل رقم بعد كده.</p>
+      <p>بدأنا بـ <b>831,100 سطر خام</b>، وبعد التنضيف وصلنا لـ <b>814,929 سطر نضيف</b>.</p>
+    </div>
+
+    <table>
+      <tr><th>المرحلة</th><th>عدد الصفوف</th></tr>
+      <tr><td>صفوف خام</td><td class="num">831,100</td></tr>
+      <tr><td>سطر مكرر اتشال</td><td class="num">12,246</td></tr>
+      <tr><td>سطر فيه قيمة ناقصة (<span class="en">Missing</span>)</td><td class="num">32,258</td></tr>
+      <tr><td>بعد التنضيف</td><td class="num">814,929</td></tr>
+    </table>
+  </div>
+
+  <div class="slide">
+    <div class="cue">⬤ لسه سلايد 9 · المشاكل اللي لقيناها وحليناها</div>
+    <div class="say">
+      <div class="step"><div class="b">1</div><p><span class="t">التكرار <span class="en">(Duplicates)</span>:</span> لقينا <b>12,246 سطر مكرر</b> بالحرف، واتشالوا. السبب إن السطر المكرر معناه إن الفلوس اتحسبت مرتين، وده بيكبّر أي رقم إيراد من أوله.</p></div>
+
+      <div class="step"><div class="b">2</div><p><span class="t">قيم وهمية وقيم ناقصة <span class="en">(Fake & Missing Values)</span>:</span> فيه <span class="en">Customer_ID</span> مكتوب فيها <span class="en">NULL</span> أو <span class="en">N/A</span> أو شرطة أو فاضية، وكانت بتتحسب كعميل. حوّلناها كلها لـ <span class="en">Guest</span> بدل ما نخترع رقم، وبعد كده رجّعنا العميل الحقيقي لو الفاتورة نفسها فيها سطر تاني عليه رقم العميل، وبكده صلّحنا <b>17,006 سطر</b>. أما الفروع وطرق الدفع الفاضية فاتملت من باقي سطور نفس الفاتورة، والـ <span class="en">Product_ID</span> الغلط أو الفاضي (<b>7,321 سطر</b>) اتصلح من اسم المنتج.</p></div>
+
+      <div class="step"><div class="b">3</div><p><span class="t">نفس الحاجة بأشكال مختلفة <span class="en">(Inconsistent Labels)</span>:</span> مثلًا الفرع كان مكتوب بـ <b>125 شكل</b> وهو في الحقيقة <b>25–26 فرع</b>، والأقسام كانت <b>64 شكل</b> وهي <b>13 قسم</b>. والـ <span class="en">Channel</span> كان فيه <span class="en">In Store</span> و<span class="en">In-Store</span>، وطرق الدفع كانت <span class="en">Cc</span> و<span class="en">Card</span> و<span class="en">Vodafone Cash</span>… وحّدناها كلها: <span class="en">Credit Card</span> و<span class="en">Cash</span> و<span class="en">Mobile Wallet</span>.</p></div>
+
+      <div class="step"><div class="b">4</div><p><span class="t">أرقام وتواريخ مستحيلة <span class="en">(Outliers & Invalid Dates)</span>:</span></p>
+        <p style="grid-column:2">● الكمية كانت فيها <b>999 و 1998</b>، فحدّينا الكمية بـ <b>12 كحد أقصى</b> وحذفنا <b>655 سطر</b>.<br>
+        ● فيه أسعار غلط <span class="en">(×10 أو ÷10)</span> عددها <b>1,216</b> وأسعار فاضية <b>2,436</b>، استبدلناها بالـ <span class="en">Median</span> للمنتج في نفس السنة.<br>
+        ● الخصم كان مكتوب <b>30</b> بدل <b>30%</b> في <b>4,345 سطر</b>، حوّلناه لنسبة، وبقى كله بين 0 و 30%.<br>
+        ● تواريخ زي 1970 و 2030 كانت برا الفترة، صلّحناها بقلب اليوم/الشهر لو كانوا متبدلين، أو بالتاريخ المرجعي للفواتير اللي حواليها.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="cue">⬤ خاتمة الجزء</div>
+    <div class="say">
+      <p>وفي الآخر عملنا <b><span class="en">Validation</span></b> بكود <span class="en">assert</span> يتأكد إن مفيش <span class="en">Missing</span> ولا <span class="en">Duplicates</span>، وإن عدد الأقسام 13، والـ <span class="en">Channel</span> تلاتة بس، والتواريخ جوه سنتين المشروع، وكل فاتورة ليها عميل واحد وتاريخ واحد.</p>
+      <p><b>النتيجة:</b> <b>814,929 سطر نضيف</b> جاهزين نعمل عليهم <span class="en">Merge</span> مع باقي الجداول ونبدأ الـ <span class="en">Analysis</span>. وبكده أسلّم الكلام لزميلي/زميلتي في الجزء اللي بعده. شكرًا.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section id="s4" class="qa">
+  <div class="sec-head"><div class="n">4</div><h2>أسئلة متوقعة من اللجنة</h2><div class="time">للمراجعة</div></div>
+
+  <details><summary>ليه حطيتوا الـ Customer_ID الفاضي «Guest» ومحذفتوش السطر؟</summary>
+    <p>لأن السطر نفسه سليم (منتج وكمية وسعر)، والمبيعات حقيقية. لو حذفناه كنا هنقلل الإيراد الحقيقي. فخلّيناه <span class="en">Guest</span> وبعد كده رجّعنا العميل لو الفاتورة فيها سطر تاني بيحمل رقمه.</p></details>
+
+  <details><summary>ليه الكمية القصوى 12؟</summary>
+    <p>لأن الطبيعي في سوبر ماركت إن الكمية الواحدة بتبقى صغيرة، وقيم زي 999 و 1998 واضح إنها خطأ إدخال <span class="en">(Outliers)</span>. حدّدنا حد منطقي وحذفنا اللي فوقه (655 سطر بس، أقل من 0.1% من الداتا).</p></details>
+
+  <details><summary>إزاي صلحتوا الأسعار الغلط؟</summary>
+    <p>قارنّا سعر كل سطر بالـ <span class="en">Median</span> لنفس المنتج في نفس السنة. لو السعر أكبر من 3 أضعافه أو أقل من ثلثه (يعني غالبًا ×10 أو ÷10) اعتبرناه غلط، واستبدلناه بالـ <span class="en">Median</span>. استخدمنا <span class="en">Median</span> مش <span class="en">Mean</span> لأنه مش بيتأثر بالقيم الشاذة.</p></details>
+
+  <details><summary>إزاي صلحتوا التواريخ؟</summary>
+    <p>أي تاريخ برا 2024–2025 اتحذف كقيمة غلط. وبعدين قارنّا تاريخ كل فاتورة بتواريخ الفواتير اللي حواليها (الـ <span class="en">Rolling Median</span>). لو الفرق كبير جربنا نقلب اليوم والشهر، لو طلع قريب من المرجع قبلناه، ولو لأ استخدمنا التاريخ المرجعي نفسه. <b>33 فاتورة</b> اتصلحت بالقلب و<b>فاتورة واحدة</b> بالمرجع.</p></details>
+
+  <details><summary>ليه الداتا من Kaggle؟ وهل هي حقيقية؟</summary>
+    <p>الـ <span class="en">Dataset</span> دي متاحة للاستخدام الأكاديمي، وبتحاكي سلسلة سوبر ماركت مصرية بتفاصيل واقعية (<span class="en">Seasonality</span>، قنوات بيع، <span class="en">Loyalty</span>). الداتا الحقيقية للشركات سرية، فده أقرب بديل نقدر نشتغل عليه بحرية. <i>(عدّلي الإجابة حسب وصف الـ Dataset الأصلي.)</i></p></details>
+
+  <details><summary>اتحذف كام صف في الآخر؟</summary>
+    <p>من <b>831,100</b> لـ <b>814,929</b>، يعني حوالي <b>2%</b> بس، ومعظمهم مكرر. باقي المشاكل اتصلحت من غير حذف عشان منفقدش معلومات.</p></details>
+</section>
+
+<footer>مراجعة سريعة قبل المناقشة: الأرقام (831,100 → 814,929)، 12,246 مكرر، 125→26 فرع، 64→13 قسم، حد الكمية 12.</footer>
+</div>
+</body>
+</html>
