@@ -17,7 +17,7 @@ The project is the retail analytics work on two years of supermarket invoices, u
 - 1 January 2024 to 31 December 2025
 - an average invoice of about 550 EGP
 - three sales channels: in-store, delivery and online pickup
-- three supporting tables: customers, products and the rest of the invoice data
+- three supporting tables: Customers (city, age, gender, join date, loyalty), Products (category, cost price, list price, brand) and Stores (city, area, store size, opening date)
 
 ## Two things the page flags for the speaker
 
